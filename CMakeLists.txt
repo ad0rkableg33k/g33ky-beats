@@ -45,3 +45,21 @@ target_sources(ViciousDrums PRIVATE Source/Drums.cpp)
 target_compile_definitions(ViciousDrums PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(ViciousDrums PRIVATE DrumpsterAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
+juce_add_binary_data(GeekyAssets SOURCES assets/geeky_plugin.png)
+juce_add_plugin(G33KYLogic
+  PRODUCT_NAME "G33KY Logic"
+  COMPANY_NAME "G33KY Dragon"
+  PLUGIN_MANUFACTURER_CODE Ad0k
+  PLUGIN_CODE Gkyl
+  IS_SYNTH FALSE
+  IS_MIDI_EFFECT TRUE
+  NEEDS_MIDI_INPUT TRUE
+  NEEDS_MIDI_OUTPUT TRUE
+  AU_MAIN_TYPE kAudioUnitType_MIDIProcessor
+  FORMATS ${FORMATS})
+
+target_sources(G33KYLogic PRIVATE Source/Geeky.cpp)
+target_compile_definitions(G33KYLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
+target_link_libraries(G33KYLogic PRIVATE GeekyAssets juce::juce_audio_utils
+  PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
