@@ -46,3 +46,4 @@ footer{text-align:center;padding:36px 18px 50px;font-size:.9rem;opacity:.85}
 .steps{text-align:left;max-width:600px;margin:22px auto 0;padding-left:1.4em}.steps li{margin:6px 0}
 .dl h3{font-family:"Permanent Marker",Impact,sans-serif;font-weight:400;color:var(--pink2);font-size:1.4rem;margin:26px 0 0;text-align:center}
 code{background:#1a0d24;border:1px solid var(--edge);padding:1px 6px;color:var(--pink2);font-size:.9em}
+.card .art picture{display:contents}.card .art img{object-fit:contain}
