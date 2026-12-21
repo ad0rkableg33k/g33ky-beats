@@ -149,7 +149,7 @@ public:
         knob ("speed", "SPEED"); knob ("tune_mix", "TUNE"); knob ("harmony_level", "HARM LVL");
         knob ("doubler", "DOUBLER"); knob ("width", "WIDTH"); knob ("mix", "MIX");
 
-        detLabel.setFont (juce::FontOptions (13.f, juce::Font::bold)); detLabel.setColour (juce::Label::textColourId, fAccent2);
+        detLabel.setFont (juce::FontOptions (20.f, juce::Font::bold)); detLabel.setColour (juce::Label::textColourId, fAccent2);
         addAndMakeVisible (detLabel);
         titleLabel.setText ("FADED LOGIC", juce::dontSendNotification);
         titleLabel.setFont (juce::FontOptions (22.f, juce::Font::bold)); titleLabel.setColour (juce::Label::textColourId, fText);
@@ -167,7 +167,13 @@ public:
     void paint (juce::Graphics& g) override
     {
         g.fillAll (fBg);
+        // soft blue halo behind the cover art: two offset passes at low opacity
+        g.setOpacity (0.22f);
+        g.drawImage (art, juce::Rectangle<float> (6.f, 4.f, 126.f, 126.f), juce::RectanglePlacement::centred);
+        g.drawImage (art, juce::Rectangle<float> (10.f, 8.f, 118.f, 118.f), juce::RectanglePlacement::centred);
+        g.setOpacity (1.f);
         g.drawImage (art, juce::Rectangle<float> (14.f, 12.f, 110.f, 110.f), juce::RectanglePlacement::centred);
+        g.setColour (fAccent); g.fillRect (12, 124, getWidth() - 24, 2);
         g.setColour (fPanel); g.fillRoundedRectangle (juce::Rectangle<float> (12.f, 132.f, 536.f, 336.f), 8.f);
         g.setColour (fEdge); g.drawRoundedRectangle (juce::Rectangle<float> (12.f, 132.f, 536.f, 336.f), 8.f, 1.f);
         g.setColour (fAccent); g.fillRect (13, 133, 534, 3);
@@ -177,7 +183,7 @@ public:
     {
         titleLabel.setBounds (138, 26, 400, 30);
         tagLabel.setBounds (300, 36, 246, 20);
-        detLabel.setBounds (138, 62, 400, 22);
+        detLabel.setBounds (138, 60, 400, 30);
         placeCombo ("key", 26, 150, 80); placeCombo ("scale", 116, 150, 170); placeCombo ("harmony", 296, 150, 120);
         detLabel.setBounds (138, 62, 400, 22);
         const char* row1[4] = { "speed", "tune_mix", "harmony_level", "doubler" };
