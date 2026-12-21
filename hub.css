@@ -49,3 +49,5 @@ code{background:#1a0d24;border:1px solid var(--edge);padding:1px 6px;color:var(-
 .card .art picture{display:contents}.card .art img{object-fit:contain}
 
 .card.geek .art img{filter:drop-shadow(0 0 14px rgba(255,143,214,.8)) drop-shadow(0 0 30px rgba(255,47,168,.4))}
+
+.card.faded .art img{filter:drop-shadow(0 0 14px rgba(255,95,168,.7)) drop-shadow(0 0 30px rgba(255,95,168,.35))}

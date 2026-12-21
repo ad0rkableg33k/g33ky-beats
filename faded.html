@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faded Logic</title>
+<meta name="description" content="A free vocal tuner, harmony and doubler plugin for Mac. Snap to key, add a 3rd or 5th, thicken it. Audio Unit effect and VST3.">
+<meta property="og:title" content="Faded Logic">
+<meta property="og:description" content="Snap your vocal to key, stack a harmony, add a doubler.">
+<meta property="og:image" content="https://ad0rkableg33k.github.io/g33ky-beats/assets/faded_logic.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/faded_logic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="geeky.css">
+<style>.stage{background-image:url(assets/faded_stage.webp)}@media (prefers-reduced-motion:reduce){.stage{background-image:none;background-color:#0a0410}}.logo.art{max-width:300px;border-radius:12px}.fadedtitle{font-family:"Permanent Marker",cursive;font-weight:400;font-size:clamp(40px,9vw,72px);color:#ffd6ec;margin:8px 0 0;letter-spacing:2px;text-shadow:0 0 18px rgba(255,95,168,.7)}</style>
+</head>
+<body>
+<header class="hero">
+  <p class="crumb"><a href="index.html">&larr; Beats by G33KY Dragon</a></p>
+  <div class="stage">
+    <img class="logo art" src="assets/faded_logic.png" width="500" height="500" alt="Faded Logic cover art: a face in clown makeup under a red cap">
+  </div>
+  <h1 class="fadedtitle">FADED LOGIC</h1>
+  <p class="tag"><span>Snap it to key.</span><span>Stack a harmony.</span><span>Thicken it up.</span></p>
+  <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
+  <p class="small">Audio Unit effect + VST3 &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free &middot; Same zip as the other plugins</p>
+  <p class="warn"><b>Early beta.</b> Not yet tested on real vocals by a human. Latency is about 43 ms, which Logic compensates for. Save your project first.</p>
+</header>
+
+<main>
+  <section>
+    <h2>What it does</h2>
+    <ul class="cards">
+      <li><b>Pitch snap</b><span>Pick a key and scale. Each note is pulled to the nearest in-scale pitch. Speed sets how hard the snap is. Near-hard is the default.</span></li>
+      <li><b>Tune amount</b><span>Dial back the correction if you want the human wobble back.</span></li>
+      <li><b>Harmony</b><span>Adds a 3rd, a 5th, or both, locked to the key. The harmony follows the corrected note.</span></li>
+      <li><b>Doubler</b><span>A slightly delayed copy, panned for width. Thickens a single take.</span></li>
+      <li><b>Mix</b><span>Blend dry and processed. Dry is latency-matched, so it stays in phase.</span></li>
+      <li><b>Live readout</b><span>Shows the note and frequency coming in, so you can see what it's hearing.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install on Mac</h2>
+    <ol class="steps">
+      <li>Quit Logic Pro.</li>
+      <li>Download the zip above. Double-click it if it didn't unpack by itself.</li>
+      <li>Open <b>Terminal</b>. Press Command + Space, type Terminal, press Return.</li>
+      <li>Type <code>bash</code> and then a space. <b>Do not press Return yet.</b></li>
+      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Now press Return.</li>
+      <li>In Logic, put a vocal on an audio track. Insert <b>Audio FX &rarr; Audio Units &rarr; G33KY Dragon &rarr; Faded Logic</b>.</li>
+    </ol>
+    <p class="small">The installer also installs the other G33KY Dragon plugins and removes the macOS download quarantine flag. They aren't notarized by Apple, so only continue if you trust where you got them.</p>
+  </section>
+
+  <section>
+    <h2>Broken?</h2>
+    <p>Screenshot the error. Note your macOS and Logic versions. Then <a href="https://github.com/ad0rkableg33k/g33ky-beats/issues">open an issue</a> and tell us what happened.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by G33KY Dragon &middot; <a href="vicious.html">Vicious Logic</a> &middot; <a href="drumpster.html">Drumpster Logic</a> &middot; <a href="geeky.html">G33KY Logic</a></p>
+</footer>
+</body>
+</html>
