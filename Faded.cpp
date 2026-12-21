@@ -6,7 +6,7 @@
 
 namespace
 {
-const juce::Colour fBg (0xff0c0810), fPanel (0xff1a0f1e), fEdge (0xff4a2a5a), fAccent (0xffff5fa8), fAccent2 (0xfff2c4e0), fText (0xffeee6f2);
+const juce::Colour fBg (0xff060a16),fPanel (0xff0c1424), fEdge (0xff1c3a6a), fAccent (0xff2f7bff), fAccent2 (0xff9fd0ff), fText (0xffeaf2ff);
 const juce::StringArray fKeys { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
 juce::StringArray fScales() { juce::StringArray s; for (int i = 0; i < gl::numScales; ++i) s.add (gl::scales[i].name); return s; }
 const juce::StringArray fHarm { "Off", "3rd", "5th", "3rd + 5th" };
@@ -132,15 +132,15 @@ public:
     {
         art = juce::ImageCache::getFromMemory (BinaryData::faded_logic_png, BinaryData::faded_logic_pngSize);
         look.setColour (juce::Slider::rotarySliderFillColourId, fAccent);
-        look.setColour (juce::Slider::rotarySliderOutlineColourId, juce::Colour (0xff2e1a36));
+        look.setColour (juce::Slider::rotarySliderOutlineColourId, juce::Colour (0xff162a4a));
         look.setColour (juce::Slider::thumbColourId, fText);
         look.setColour (juce::Slider::textBoxTextColourId, fText);
         look.setColour (juce::Slider::textBoxOutlineColourId, juce::Colours::transparentBlack);
-        look.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff221430));
+        look.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff121e36));
         look.setColour (juce::ComboBox::outlineColourId, fEdge);
         look.setColour (juce::ComboBox::textColourId, fText);
         look.setColour (juce::ComboBox::arrowColourId, fAccent2);
-        look.setColour (juce::PopupMenu::backgroundColourId, juce::Colour (0xff221430));
+        look.setColour (juce::PopupMenu::backgroundColourId, juce::Colour (0xff121e36));
         look.setColour (juce::PopupMenu::highlightedBackgroundColourId, fAccent);
         look.setColour (juce::PopupMenu::highlightedTextColourId, juce::Colours::black);
         setLookAndFeel (&look);
