@@ -63,3 +63,19 @@ target_sources(G33KYLogic PRIVATE Source/Geeky.cpp)
 target_compile_definitions(G33KYLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(G33KYLogic PRIVATE GeekyAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
+# Same engine, plus a built-in preview sound: an instrument you can hear without any other synth.
+juce_add_plugin(G33KYLogicSynth
+  PRODUCT_NAME "G33KY Logic Synth"
+  COMPANY_NAME "G33KY Dragon"
+  PLUGIN_MANUFACTURER_CODE Ad0k
+  PLUGIN_CODE Gkys
+  IS_SYNTH TRUE
+  NEEDS_MIDI_INPUT TRUE
+  AU_MAIN_TYPE kAudioUnitType_MusicDevice
+  FORMATS ${FORMATS})
+
+target_sources(G33KYLogicSynth PRIVATE Source/Geeky.cpp)
+target_compile_definitions(G33KYLogicSynth PUBLIC GL_SYNTH=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
+target_link_libraries(G33KYLogicSynth PRIVATE GeekyAssets juce::juce_audio_utils
+  PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)

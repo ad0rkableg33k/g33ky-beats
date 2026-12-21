@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G33KY Logic</title>
+<meta name="description" content="A free MIDI chord, progression, arp and melody plugin for Mac. Pick a vibe, hit Generate, drag the MIDI onto a track. Audio Unit MIDI FX and VST3.">
+<meta property="og:title" content="G33KY Logic">
+<meta property="og:description" content="One key in, a whole progression out. Vibes, chord pads, step grids, drag-out MIDI.">
+<meta property="og:image" content="https://ad0rkableg33k.github.io/g33ky-beats/assets/geeky_wide.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/geeky_favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="geeky.css">
+</head>
+<body>
+<header class="hero">
+  <p class="crumb"><a href="index.html">&larr; Beats by G33KY Dragon</a></p>
+  <img class="logo" src="assets/geeky_wide.png" width="1400" height="556" alt="G33KY Logic: pixel lettering over a pair of sunglasses">
+  <p class="tag"><span>Pick a vibe. Hit Generate.</span><span>Drag the MIDI onto a track.</span></p>
+  <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
+  <p class="small">Audio Unit MIDI FX + VST3 &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free &middot; Same zip as the other plugins</p>
+  <p class="warn"><b>Early beta.</b> Not yet tested inside Logic Pro by a human. Save your project first.</p>
+</header>
+
+<div class="pads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <section class="shot">
+    <img src="assets/geeky_ui.png" width="1140" height="1200" alt="The G33KY Logic window: vibe picker, eight chord pads, arp and melody step grids, and a Drag MIDI button">
+    <p class="small">The plugin window, captured from the Linux test build.</p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <ul class="cards">
+      <li><b>Vibes</b><span>Trap, Boom Bap, Dark, Lo-Fi, Sunny Pop. One click sets scale, chords, arp and melody to match. Hit again for a new roll.</span></li>
+      <li><b>8 chord pads</b><span>Each pad is a chord in your key. Click to hear it, drag or scroll to change it, lock the ones you like.</span></li>
+      <li><b>Locks</b><span>Keep the chords and reroll the melody. Or the other way round.</span></li>
+      <li><b>One key, one chord</b><span>Play a single note, get a triad, 7th or 9th in key. Inversions, open voicings, bass note, strum.</span></li>
+      <li><b>Step grids</b><span>16-step arp and melody. Click steps to cycle off, note, accent, octave jump. Swing and gate included.</span></li>
+      <li><b>Melody generator</b><span>Seeded, in key, loops 1 to 4 bars. Edit any step by hand after.</span></li>
+      <li><b>Drag MIDI out</b><span>Drag the pattern onto a track, or hit Save MIDI. Chords, arp and melody land on separate tracks.</span></li>
+      <li><b>Preview synth</b><span>A second plugin, G33KY Logic Synth, makes sound by itself so you can hear it before wiring up a real instrument.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install on Mac</h2>
+    <ol class="steps">
+      <li>Quit Logic Pro.</li>
+      <li>Download the zip above. Double-click it if it didn't unpack by itself.</li>
+      <li>Open <b>Terminal</b>. Press Command + Space, type Terminal, press Return.</li>
+      <li>Type <code>bash</code> and then a space. <b>Do not press Return yet.</b></li>
+      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Now press Return.</li>
+      <li>Open Logic. Make a <b>Software Instrument</b> track with any synth. In the <b>MIDI FX</b> slot, choose <b>G33KY Dragon &rarr; G33KY Logic</b>.</li>
+      <li>No synth handy? Use <b>AU Instruments &rarr; G33KY Dragon &rarr; G33KY Logic Synth</b> instead. It has its own sound.</li>
+    </ol>
+    <p class="small">The installer also installs the other G33KY Dragon plugins. It copies them into your user Library and removes the macOS download quarantine flag. They aren't notarized by Apple, so only continue if you trust where you got them.</p>
+  </section>
+
+  <section>
+    <h2>Make something</h2>
+    <ol class="steps">
+      <li>Pick a <b>Vibe</b>, press <b>Generate</b>. Press play in Logic.</li>
+      <li>Like the chords but not the tune? Tick <b>Lock chords</b> and hit Generate on the melody.</li>
+      <li>Click the pads to swap chords. Click the lock on the ones that stay.</li>
+      <li>Click the step grids to carve rhythm into the arp and melody.</li>
+      <li>Happy? Drag <b>Drag MIDI</b> onto a track and keep it.</li>
+    </ol>
+    <p class="small">Drag-out is untested on a real Mac. If it won't drop, use <b>Save MIDI</b> and import the file.</p>
+  </section>
+
+  <section>
+    <h2>Broken?</h2>
+    <p>Screenshot the error. Note your macOS and Logic versions. Then <a href="https://github.com/ad0rkableg33k/g33ky-beats/issues">open an issue</a> and tell us what happened.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by G33KY Dragon &middot; <a href="vicious.html">Vicious Logic</a> &middot; <a href="drumpster.html">Drumpster Logic</a></p>
+</footer>
+</body>
+</html>

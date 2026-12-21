@@ -47,3 +47,5 @@ footer{text-align:center;padding:36px 18px 50px;font-size:.9rem;opacity:.85}
 .dl h3{font-family:"Permanent Marker",Impact,sans-serif;font-weight:400;color:var(--pink2);font-size:1.4rem;margin:26px 0 0;text-align:center}
 code{background:#1a0d24;border:1px solid var(--edge);padding:1px 6px;color:var(--pink2);font-size:.9em}
 .card .art picture{display:contents}.card .art img{object-fit:contain}
+
+.card.geek .art img{filter:drop-shadow(0 0 14px rgba(255,143,214,.8)) drop-shadow(0 0 30px rgba(255,47,168,.4))}
