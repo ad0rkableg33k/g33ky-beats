@@ -52,10 +52,4 @@ code{background:#1a0d24;border:1px solid var(--edge);padding:1px 6px;color:var(-
 
 .card.faded .art img{filter:drop-shadow(0 0 14px rgba(40,150,255,.95)) drop-shadow(0 0 38px rgba(20,110,255,.7))}
 
-.card.geek .art.geek-stage{height:170px;border-radius:10px;background:#0a0410 url(assets/geeky_stage.webp) center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 60%,transparent 100%)}
-.card.geek .art.geek-stage img{position:relative;max-width:88%;max-height:88%}
-@media (prefers-reduced-motion:reduce){.card.geek .art.geek-stage{background-image:url(assets/geeky_stage_poster.png)}}
 
-.card.faded .art.faded-stage{height:170px;border-radius:10px;background:#0a0410 url(assets/faded_stage.webp) center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 60%,transparent 100%)}
-.card.faded .art.faded-stage img{position:relative;max-width:88%;max-height:88%;border-radius:10px}
-@media (prefers-reduced-motion:reduce){.card.faded .art.faded-stage{background-image:url(assets/faded_stage.webp)}}
