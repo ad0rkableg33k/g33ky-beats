@@ -51,3 +51,7 @@ code{background:#1a0d24;border:1px solid var(--edge);padding:1px 6px;color:var(-
 .card.geek .art img{filter:drop-shadow(0 0 14px rgba(255,143,214,.8)) drop-shadow(0 0 30px rgba(255,47,168,.4))}
 
 .card.faded .art img{filter:drop-shadow(0 0 14px rgba(255,95,168,.7)) drop-shadow(0 0 30px rgba(255,95,168,.35))}
+
+.card.geek .art.geek-stage{height:170px;border-radius:10px;background:#0a0410 url(assets/geeky_stage.webp) center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 60%,transparent 100%)}
+.card.geek .art.geek-stage img{position:relative;max-width:88%;max-height:88%}
+@media (prefers-reduced-motion:reduce){.card.geek .art.geek-stage{background-image:url(assets/geeky_stage_poster.png)}}
