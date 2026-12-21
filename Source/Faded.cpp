@@ -154,6 +154,10 @@ public:
         titleLabel.setText ("FADED LOGIC", juce::dontSendNotification);
         titleLabel.setFont (juce::FontOptions (22.f, juce::Font::bold)); titleLabel.setColour (juce::Label::textColourId, fText);
         addAndMakeVisible (titleLabel);
+        tagLabel.setText ("Snap it to key. Stack a harmony. Thicken it up.", juce::dontSendNotification);
+        tagLabel.setFont (juce::FontOptions (12.f, juce::Font::italic)); tagLabel.setColour (juce::Label::textColourId, fAccent2);
+        tagLabel.setJustificationType (juce::Justification::centredRight);
+        addAndMakeVisible (tagLabel);
 
         setSize (560, 480);
         startTimerHz (15);
@@ -172,6 +176,7 @@ public:
     void resized() override
     {
         titleLabel.setBounds (138, 26, 400, 30);
+        tagLabel.setBounds (300, 36, 246, 20);
         detLabel.setBounds (138, 62, 400, 22);
         placeCombo ("key", 26, 150, 80); placeCombo ("scale", 116, 150, 170); placeCombo ("harmony", 296, 150, 120);
         detLabel.setBounds (138, 62, 400, 22);
@@ -231,7 +236,7 @@ private:
     juce::LookAndFeel_V4 look;
     std::map<juce::String, std::unique_ptr<Combo>> combos;
     std::map<juce::String, std::unique_ptr<Knob>> knobs;
-    juce::Label detLabel, titleLabel;
+    juce::Label detLabel, titleLabel, tagLabel;
 };
 
 juce::AudioProcessorEditor* FadedProcessor::createEditor() { return new FadedEditor (*this); }
