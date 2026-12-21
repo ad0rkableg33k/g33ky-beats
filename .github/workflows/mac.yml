@@ -2,7 +2,7 @@ name: Mac build
 on:
   push:
     branches: [main]
-    paths: [CMakeLists.txt, 'Source/**', assets/logo_plugin.png, assets/drumpster_plugin.png, assets/geeky_plugin.png, install.command, .github/workflows/mac.yml]
+    paths: [CMakeLists.txt, 'Source/**', assets/logo_plugin.png, assets/drumpster_plugin.png, assets/geeky_plugin.png, assets/faded_logic.png, install.command, .github/workflows/mac.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,6 +24,8 @@ jobs:
           cp -R "$G/AU/G33KY Logic.component" "$G/VST3/G33KY Logic.vst3" dist/
           S=build/G33KYLogicSynth_artefacts/Release
           cp -R "$S/AU/G33KY Logic Synth.component" "$S/VST3/G33KY Logic Synth.vst3" dist/
+          F=build/FadedLogic_artefacts/Release
+          cp -R "$F/AU/Faded Logic.component" "$F/VST3/Faded Logic.vst3" dist/
           for f in dist/*.component dist/*.vst3; do codesign --force --deep -s - "$f"; done
           cp install.command dist/
           chmod +x dist/install.command
@@ -38,6 +40,7 @@ jobs:
           auval -v aumu Vdrm Ad0k
           auval -v aumi Gkyl Ad0k
           auval -v aumu Gkys Ad0k
+          auval -v aufx Fdlg Ad0k
       - uses: actions/upload-artifact@v4
         with:
           name: ViciousLogic-mac

@@ -79,3 +79,21 @@ target_sources(G33KYLogicSynth PRIVATE Source/Geeky.cpp)
 target_compile_definitions(G33KYLogicSynth PUBLIC GL_SYNTH=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(G33KYLogicSynth PRIVATE GeekyAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
+# Faded Logic: vocal tuning, harmony and doubler (audio effect)
+juce_add_binary_data(FadedAssets SOURCES assets/faded_logic.png)
+juce_add_plugin(FadedLogic
+  PRODUCT_NAME "Faded Logic"
+  COMPANY_NAME "G33KY Dragon"
+  PLUGIN_MANUFACTURER_CODE Ad0k
+  PLUGIN_CODE Fdlg
+  IS_SYNTH FALSE
+  NEEDS_MIDI_INPUT FALSE
+  NEEDS_MIDI_OUTPUT FALSE
+  IS_MIDI_EFFECT FALSE
+  FORMATS ${FORMATS})
+
+target_sources(FadedLogic PRIVATE Source/Faded.cpp)
+target_compile_definitions(FadedLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
+target_link_libraries(FadedLogic PRIVATE FadedAssets juce::juce_audio_utils
+  PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
