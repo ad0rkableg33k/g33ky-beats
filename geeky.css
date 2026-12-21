@@ -45,3 +45,6 @@ footer img{width:84px;height:auto;display:block;margin:0 auto 8px}
 
 .logo{max-width:560px;filter:drop-shadow(0 0 22px rgba(255,143,214,.75)) drop-shadow(0 0 60px rgba(255,47,168,.45))}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.stage{margin:0 -18px 6px;padding:26px 18px 22px;background:#0a0410 url(assets/geeky_stage.webp) center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 55%,transparent 100%)}
+.stage .logo{position:relative}
+@media (prefers-reduced-motion:reduce){.stage{background-image:url(assets/geeky_stage_poster.png)}}
