@@ -50,6 +50,7 @@ code{background:#1a0d24;border:1px solid var(--edge);padding:1px 6px;color:var(-
 
 .card.geek .art img{filter:drop-shadow(0 0 14px rgba(255,20,160,.95)) drop-shadow(0 0 38px rgba(255,0,140,.7))}
 
+.card.faded{border-top-color:#2f7bff}
 .card.faded .go{color:#4da3ff}
 .card.faded .art img{filter:drop-shadow(0 0 14px rgba(40,150,255,.95)) drop-shadow(0 0 38px rgba(20,110,255,.7))}
 
