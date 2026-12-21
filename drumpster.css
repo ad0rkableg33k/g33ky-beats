@@ -7,7 +7,7 @@ body{margin:0;color:var(--silver);font:18px/1.6 Barlow,"Helvetica Neue",Arial,sa
 .hero{text-align:center;padding-top:22px}
 .crumb{text-align:left;font-size:.85rem;margin:0 0 6px}
 .crumb a{color:var(--g2);text-decoration:none;opacity:.8}.crumb a:hover{opacity:1;text-decoration:underline}
-.logo{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;filter:drop-shadow(0 0 26px rgba(57,255,20,.35))}
+.logo{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;filter:drop-shadow(0 0 14px rgba(90,255,40,.95)) drop-shadow(0 0 38px rgba(60,255,20,.7))}
 .tag{font-family:"Permanent Marker",Impact,sans-serif;font-size:clamp(.95rem,3.8vw,1.6rem);line-height:1.35;margin:10px 0 22px;color:var(--silver)}
 .tag span{display:block;white-space:nowrap}
 .tag span+span{color:var(--g)}
@@ -35,10 +35,10 @@ h2{font-family:"Permanent Marker",Impact,sans-serif;font-weight:400;font-size:cl
 code{background:#0a1a0a;border:1px solid var(--edge);padding:1px 6px;color:var(--g2);font-size:.9em}
 a{color:var(--g2)}
 .feat{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center}
-.feat img{width:100%;height:auto;filter:drop-shadow(0 0 16px rgba(57,255,20,.35))}
-.bigdump{display:block;max-width:420px;width:70%;margin:0 auto 0;filter:drop-shadow(0 0 20px rgba(57,255,20,.25))}
+.feat img{width:100%;height:auto;filter:drop-shadow(0 0 14px rgba(90,255,40,.95)) drop-shadow(0 0 38px rgba(60,255,20,.7))}
+.bigdump{display:block;max-width:420px;width:70%;margin:0 auto 0;filter:drop-shadow(0 0 14px rgba(90,255,40,.95)) drop-shadow(0 0 38px rgba(60,255,20,.7))}
 footer{text-align:center;padding-bottom:50px;font-size:.9rem;opacity:.85}
 footer img{width:84px;height:auto;display:block;margin:0 auto 8px}
 @media(max-width:560px){.feat{grid-template-columns:1fr}.feat img{max-width:130px;margin:0 auto}.pads{gap:3px}.pads i{height:24px}}
 
-.logo.fire{max-width:400px;filter:drop-shadow(0 0 30px rgba(57,255,20,.3))}
+.logo.fire{max-width:400px;filter:drop-shadow(0 0 14px rgba(90,255,40,.95)) drop-shadow(0 0 38px rgba(60,255,20,.7))}
