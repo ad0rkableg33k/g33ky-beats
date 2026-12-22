@@ -26,7 +26,16 @@ jobs:
           cp -R "$S/AU/G33KY Logic Synth.component" "$S/VST3/G33KY Logic Synth.vst3" dist/
           F=build/FadedLogic_artefacts/Release
           cp -R "$F/AU/Faded Logic.component" "$F/VST3/Faded Logic.vst3" dist/
-          for f in dist/*.component dist/*.vst3; do codesign --force --deep -s - "$f"; done
+          C=build/CasperLogic_artefacts/Release
+          cp -R "$C/AU/Ca\$per Logic.component" "$C/VST3/Ca\$per Logic.vst3" dist/
+          # Standalone apps: one per plugin
+          cp -R "$OUT/Standalone/Vicious Logic.app" dist/
+          cp -R "$D/Standalone/Drumpster Logic.app" dist/
+          cp -R "$G/Standalone/G33KY Logic.app" dist/
+          cp -R "$S/Standalone/G33KY Logic Synth.app" dist/
+          cp -R "$F/Standalone/Faded Logic.app" dist/
+          cp -R "$C/Standalone/Ca\$per Logic.app" dist/
+          for f in dist/*.component dist/*.vst3 dist/*.app; do codesign --force --deep -s - "$f"; done
           cp install.command dist/
           chmod +x dist/install.command
           ditto -c -k dist ViciousLogic-mac.zip
@@ -41,6 +50,7 @@ jobs:
           auval -v aumi Gkyl Ad0k
           auval -v aumu Gkys Ad0k
           auval -v aufx Fdlg Ad0k
+          auval -v aumu Cspr Ad0k
       - uses: actions/upload-artifact@v4
         with:
           name: ViciousLogic-mac
