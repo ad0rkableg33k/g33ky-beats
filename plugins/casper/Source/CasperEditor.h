@@ -170,7 +170,7 @@ public:
           scope (ring, writeIdx)
     {
         setLookAndFeel (&laf);
-        setSize (820, 660);
+        setSize (820, 700);
         setResizable (false, false);
         using namespace casper::ids;
         using namespace casper::ui;
@@ -226,9 +226,45 @@ public:
         tabScope.setButtonText ("SCOPE");
         tabKeys.setButtonText ("KEYS");
         tabSeq.setButtonText ("SEQ");
-        tabSeq.setEnabled (false);
         tabScope.onClick = [this] { showTab (0); };
         tabKeys.onClick  = [this] { showTab (1); };
+        tabSeq.onClick   = [this] { showTab (2); };
+
+        // --- sequencer: 16 steps of pitch, gate and slide, plus transport ---
+        runBtn.setButtonText ("RUN");
+        runBtn.setClickingTogglesState (true);
+        addAndMakeVisible (runBtn);
+        buttonAtt.push_back (std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (apvts, seqRun, runBtn));
+
+        rateBox.addItem ("1/8", 1);
+        rateBox.addItem ("1/16", 2);
+        rateBox.addItem ("1/32", 3);
+        addAndMakeVisible (rateBox);
+        comboAtt.push_back (std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (apvts, seqRate, rateBox));
+
+        for (int i = 0; i < 16; ++i)
+        {
+            auto s = std::make_unique<SeqStep>();
+            s->num.setText (juce::String (i + 1), juce::dontSendNotification);
+            s->num.setJustificationType (juce::Justification::centred);
+            s->num.setFont (juce::FontOptions (10.f, juce::Font::bold));
+            s->num.setColour (juce::Label::textColourId, textDim);
+            s->note.setSliderStyle (juce::Slider::LinearVertical);
+            s->note.setRange (-12.0, 12.0, 1.0);
+            s->note.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 44, 14);
+            s->gate.setButtonText ("G");
+            s->gate.setClickingTogglesState (true);
+            s->slide.setButtonText ("S");
+            s->slide.setClickingTogglesState (true);
+            addAndMakeVisible (s->num);
+            addAndMakeVisible (s->note);
+            addAndMakeVisible (s->gate);
+            addAndMakeVisible (s->slide);
+            s->pitchAtt = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (apvts, seqPitchId (i), s->note);
+            s->gateAtt  = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (apvts, seqGateId (i), s->gate);
+            s->slideAtt = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (apvts, seqSlideId (i), s->slide);
+            steps.push_back (std::move (s));
+        }
         showTab (0);
 
         startTimerHz (30);
@@ -318,9 +354,24 @@ public:
         tabScope.setBounds (8, bottomY, 70, 24);
         tabKeys.setBounds (84, bottomY, 70, 24);
         tabSeq.setBounds (160, bottomY, 70, 24);
+        runBtn.setBounds (250, bottomY, 70, 24);
+        rateBox.setBounds (328, bottomY, 110, 24);
+
         auto body = juce::Rectangle<int> (8, bottomY + 30, getWidth() - 16, barH - 30);
         scope.setBounds (body);
         keyboard.setBounds (body);
+
+        // sequencer: one column per step, number on top, pitch slider, then G (gate) and S (slide)
+        const int stepW = body.getWidth() / 16;
+        for (int i = 0; i < (int) steps.size(); ++i)
+        {
+            auto c = juce::Rectangle<int> (body.getX() + i * stepW, body.getY(), stepW, body.getHeight());
+            auto& s = *steps[(size_t) i];
+            s.num.setBounds (c.removeFromTop (14));
+            s.slide.setBounds (c.removeFromBottom (20).reduced (3, 0));
+            s.gate.setBounds (c.removeFromBottom (20).reduced (3, 0));
+            s.note.setBounds (c.reduced (4, 0));
+        }
     }
 
 private:
@@ -346,6 +397,18 @@ private:
     juce::ComboBox presetBox, keyBox, scaleBox, polModeBox, wobbleDivBox, wobbleShapeBox, possessBox;
     juce::ToggleButton scaleLockBtn, legatoBtn;
     juce::TextButton summon, dragMidi, tabScope, tabKeys, tabSeq;
+
+    struct SeqStep
+    {
+        juce::Label num;
+        juce::Slider note;
+        juce::TextButton gate, slide;
+        std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> pitchAtt;
+        std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> gateAtt, slideAtt;
+    };
+    std::vector<std::unique_ptr<SeqStep>> steps;
+    juce::TextButton runBtn;
+    juce::ComboBox rateBox;
 
     std::vector<std::unique_ptr<Knob>> knobs;
     std::array<std::vector<Knob*>, 5> mod;
@@ -417,8 +480,18 @@ private:
     {
         scope.setVisible (idx == 0);
         keyboard.setVisible (idx == 1);
+        runBtn.setVisible (idx == 2);
+        rateBox.setVisible (idx == 2);
+        for (auto& s : steps)
+        {
+            s->num.setVisible (idx == 2);
+            s->note.setVisible (idx == 2);
+            s->gate.setVisible (idx == 2);
+            s->slide.setVisible (idx == 2);
+        }
         tabScope.setToggleState (idx == 0, juce::dontSendNotification);
         tabKeys.setToggleState (idx == 1, juce::dontSendNotification);
+        tabSeq.setToggleState (idx == 2, juce::dontSendNotification);
     }
 
     // SUMMON: random sound inside musical limits. Sub is untouched (crossover is fixed at 120 Hz).

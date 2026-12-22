@@ -42,6 +42,12 @@ namespace casper::ids
     inline constexpr const char* possessRel   = "possessrelease";
     inline constexpr const char* drive        = "drive";
     inline constexpr const char* outGain      = "outgain";
+    // sequencer
+    inline constexpr const char* seqRun       = "seqrun";
+    inline constexpr const char* seqRate      = "seqrate";
+    inline juce::String seqPitchId (int i) { return "seqpitch" + juce::String (i + 1); }
+    inline juce::String seqGateId  (int i) { return "seqgate"  + juce::String (i + 1); }
+    inline juce::String seqSlideId (int i) { return "seqslide" + juce::String (i + 1); }
 }
 
 namespace casper
@@ -98,6 +104,18 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout
     p.push_back (std::make_unique<juce::AudioParameterFloat>  (juce::ParameterID { possessRel, 1 }, "Possess Release", Range (10.f, 1000.f, 0.f, 0.5f), 150.f));
     p.push_back (std::make_unique<juce::AudioParameterFloat>  (juce::ParameterID { drive, 1 }, "Soft Clip", Range (0.f, 1.f), 0.f));
     p.push_back (std::make_unique<juce::AudioParameterFloat>  (juce::ParameterID { outGain, 1 }, "Output", Range (-24.f, 6.f), 0.f));
+
+    // sequencer: 16 steps of pitch offset, gate and slide
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { seqRun, 1 }, "Sequencer", false));
+    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { seqRate, 1 }, "Seq Rate",
+                                                               juce::StringArray { "1/8", "1/16", "1/32" }, 1));
+    for (int i = 0; i < 16; ++i)
+    {
+        const auto n = juce::String (i + 1);
+        p.push_back (std::make_unique<juce::AudioParameterInt>  (juce::ParameterID { seqPitchId (i), 1 }, "Step " + n + " Pitch", -12, 12, 0));
+        p.push_back (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { seqGateId (i), 1 }, "Step " + n + " Gate", true));
+        p.push_back (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { seqSlideId (i), 1 }, "Step " + n + " Slide", false));
+    }
 
     return { p.begin(), p.end() };
 }

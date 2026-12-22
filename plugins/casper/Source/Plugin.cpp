@@ -76,13 +76,21 @@ public:
             }
         }
 
-        // Read the tree once per block. Tempo comes from the host.
-        double bpm = 120.0;
+        // Read the tree once per block. Tempo and transport come from the host.
+        double bpm = 120.0, hostPpq = 0.0;
+        bool hostPlaying = false;
         if (auto* ph = getPlayHead())
             if (auto pos = ph->getPosition())
+            {
                 if (auto b = pos->getBpm()) bpm = *b;
+                hostPlaying = pos->getIsPlaying();
+                if (auto q = pos->getPpqPosition()) hostPpq = *q;
+            }
         casper::Params p = casper::readParams (apvts, bpm);
         engine.setParams (p);
+
+        // sequencer notes go into the same MIDI buffer, so the split below places them
+        sequence (midi, n, bpm, hostPlaying, hostPpq);
 
         // Split the block at each MIDI event so notes land on the right sample.
         int start = 0;
@@ -145,8 +153,72 @@ private:
     double sr = 44100.0;
     int lastVibe = -1;
     bool restoring = false;
+    double seqPos = 0.0;          // sequencer's own clock, in quarter notes
+    int seqHeld = -1;             // note the sequencer is currently holding
+    bool seqSlidePrev = false;    // previous step slides into this one
 
     bool sidechainBusActive() const { return getBus (true, 1) != nullptr && getBus (true, 1)->isEnabled(); }
+
+    // 16-step sequencer. Follows the host transport while it plays, otherwise runs on its own clock.
+    void sequence (juce::MidiBuffer& midi, int n, double bpm, bool hostPlaying, double hostPpq)
+    {
+        const double ppqPerSample = bpm / 60.0 / sr;
+        const double blockStart = hostPlaying ? hostPpq : seqPos;
+        if (! hostPlaying) seqPos += n * ppqPerSample;
+
+        if (apvts.getRawParameterValue (casper::ids::seqRun)->load() < 0.5f)
+        {
+            if (seqHeld >= 0) midi.addEvent (juce::MidiMessage::noteOff (1, seqHeld), 0);
+            seqHeld = -1;
+            seqSlidePrev = false;
+            return;
+        }
+
+        const int rate = juce::roundToInt (apvts.getRawParameterValue (casper::ids::seqRate)->load());
+        const double stepsPerBeat = rate == 0 ? 2.0 : (rate == 1 ? 4.0 : 8.0);
+        const int base = 36 + juce::roundToInt (apvts.getRawParameterValue (casper::ids::key)->load());
+
+        // every step boundary that falls inside this block
+        for (double k = std::ceil (blockStart * stepsPerBeat - 1e-9); ; k += 1.0)
+        {
+            const int off = (int) std::ceil ((k / stepsPerBeat - blockStart) / ppqPerSample);
+            if (off >= n) break;
+            const int step = (int) (((long long) k % 16 + 16) % 16);
+            triggerStep (step, juce::jmax (0, off), midi, base);
+        }
+    }
+
+    void triggerStep (int step, int off, juce::MidiBuffer& midi, int base)
+    {
+        auto raw = [this] (const juce::String& id) { return apvts.getRawParameterValue (id)->load(); };
+        const bool gate  = raw (casper::ids::seqGateId (step)) > 0.5f;
+        const bool slide = raw (casper::ids::seqSlideId (step)) > 0.5f;
+        const int note   = base + juce::roundToInt (raw (casper::ids::seqPitchId (step)));
+        const int old    = seqHeld;
+
+        if (! gate)
+        {
+            if (old >= 0) midi.addEvent (juce::MidiMessage::noteOff (1, old), off);
+            seqHeld = -1;
+        }
+        else if (seqSlidePrev && old >= 0)
+        {
+            // slide: the new note starts before the old one is released, so the engine's held list stays right
+            if (note != old)
+            {
+                midi.addEvent (juce::MidiMessage::noteOn (1, note, 0.8f), off);
+                midi.addEvent (juce::MidiMessage::noteOff (1, old), off);
+            }
+            seqHeld = note;
+        }
+        else
+        {
+            if (old >= 0) midi.addEvent (juce::MidiMessage::noteOff (1, old), off);
+            midi.addEvent (juce::MidiMessage::noteOn (1, note, 0.8f), off);
+            seqHeld = note;
+        }
+        seqSlidePrev = gate && slide;
+    }
 
     void applyVibe (int index)
     {
