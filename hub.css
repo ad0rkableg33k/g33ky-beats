@@ -57,3 +57,6 @@ code{background:#1a0d24;border:1px solid var(--edge);padding:1px 6px;color:var(-
 .card.faded .art img{filter:drop-shadow(0 0 14px rgba(40,150,255,.95)) drop-shadow(0 0 38px rgba(20,110,255,.7))}
 
 
+.card.casper{border-top-color:#7df9ff}
+.card.casper .go{color:#7df9ff}
+.card.casper .art img{filter:drop-shadow(0 0 14px rgba(125,249,255,.85)) drop-shadow(0 0 38px rgba(40,200,230,.55))}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ca$per Logic</title>
+<meta name="description" content="A free monophonic 808 and bass synth for Mac. Mono sub under 120 Hz, poltergeist distortion on top, a 16-step sequencer and eight vibes. Audio Unit instrument and VST3.">
+<meta property="og:title" content="Ca$per Logic">
+<meta property="og:description" content="A bass and 808 synth with a mono sub, a poltergeist top end and a 16-step sequencer.">
+<meta property="og:image" content="https://ad0rkableg33k.github.io/g33ky-beats/assets/casper_stage_poster.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/casper_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="geeky.css">
+<style>:root{--g:#7df9ff;--g2:#d6fdff;--dark:#1d6670;--edge:#16353b}
+body{background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(125,249,255,.14),transparent 70%),radial-gradient(circle at 10% 75%,rgba(125,249,255,.05),transparent 40%),var(--black);background-attachment:fixed}
+.button{background:linear-gradient(180deg,#d6fdff,#2fb8c9);box-shadow:0 0 0 3px var(--black),0 0 28px rgba(125,249,255,.55)}
+.button:hover,.button:focus-visible{box-shadow:0 0 0 3px var(--black),0 0 42px rgba(125,249,255,.9)}
+.shot img{box-shadow:0 0 40px rgba(125,249,255,.2)}
+h2{text-shadow:0 0 14px rgba(125,249,255,.45)}
+.logo{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;filter:drop-shadow(0 0 14px rgba(125,249,255,.9)) drop-shadow(0 0 38px rgba(40,200,230,.6))}</style>
+</head>
+<body>
+<header class="hero">
+  <p class="crumb"><a href="index.html">&larr; Beats by G33KY Dragon</a></p>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/casper_stage_poster.png"><img class="logo" src="assets/casper_stage.webp" width="800" height="450" alt="Ca$per Logic"></picture>
+  <p class="tag"><span>Sub stays mono.</span><span>Top gets haunted.</span><span>Sixteen steps.</span></p>
+  <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
+  <p class="small">Audio Unit instrument + VST3 &middot; Standalone app &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free &middot; Same zip as the other plugins</p>
+  <p class="warn"><b>Early beta.</b> Not yet tested by a human in Logic Pro. Save your project first and keep the volume low.</p>
+</header>
+
+<main>
+  <section>
+    <h2>What it does</h2>
+    <ul class="cards">
+      <li><b>Mono sub</b><span>Everything under 120 Hz is summed to mono, so the low end stays in the centre no matter what the top does.</span></li>
+      <li><b>Morph oscillator</b><span>Sine, triangle, rounded saw and square in one knob. Ectoplasm adds FM on top.</span></li>
+      <li><b>Punch</b><span>An exponential pitch drop with a click layer on the attack. That's the 808 thump.</span></li>
+      <li><b>Poltergeist</b><span>Five distortion modes: tube, hard clip, wavefold, bitcrush and a formant comb. Drive goes into a resonant low pass.</span></li>
+      <li><b>Wraith</b><span>A tempo-synced wobble on the top end only. Routes to filter cutoff and drive.</span></li>
+      <li><b>Possess</b><span>Ducks the sound from an external sidechain or an internal quarter-note pump.</span></li>
+      <li><b>Haunt</b><span>Glide between notes, with legato for slides. Scale lock keeps everything in key.</span></li>
+      <li><b>Sequencer</b><span>Sixteen steps of pitch, gate and slide. Follows the host transport when it's playing.</span></li>
+      <li><b>Summon</b><span>Randomises the sound inside limits that keep the sub clean. Eight vibes to start from.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install on Mac</h2>
+    <ol class="steps">
+      <li>Quit Logic Pro.</li>
+      <li>Download the zip above. Double-click it if it didn't unpack by itself.</li>
+      <li>Open <b>Terminal</b>. Press Command + Space, type Terminal, press Return.</li>
+      <li>Type <code>bash</code> and then a space. <b>Do not press Return yet.</b></li>
+      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Now press Return.</li>
+      <li>In Logic, make a Software Instrument track and pick <b>Ca$per Logic</b> from AU Instruments &rarr; G33KY Dragon. Or open the standalone app from your Applications folder.</li>
+    </ol>
+    <p class="small">The installer copies the plugins into your user Library, copies any standalone app into your Applications folder, and removes the macOS download quarantine flag. They aren't notarized by Apple, so only continue if you trust where you got them.</p>
+  </section>
+
+  <section>
+    <h2>Broken?</h2>
+    <p>Screenshot the error. Note your macOS and Logic versions. Then <a href="https://github.com/ad0rkableg33k/g33ky-beats/issues">open an issue</a> and tell us what happened.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by G33KY Dragon &middot; <a href="faded.html">Faded Logic</a> &middot; <a href="vicious.html">Vicious Logic</a> &middot; <a href="drumpster.html">Drumpster Logic</a> &middot; <a href="geeky.html">G33KY Logic</a></p>
+</footer>
+</body>
+</html>
