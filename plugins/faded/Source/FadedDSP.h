@@ -1,6 +1,9 @@
 #pragma once
 // Faded Logic DSP core: pitch detection (YIN), a fixed-latency two-head pitch shifter,
 // scale snapping, harmony voices and a doubler. No UI code in here.
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 #include <cmath>
 #include <vector>
 #include <algorithm>
