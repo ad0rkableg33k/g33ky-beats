@@ -100,3 +100,20 @@ target_include_directories(FadedLogic PRIVATE shared)
 target_compile_definitions(FadedLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(FadedLogic PRIVATE FadedAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
+# Ca$per Logic: 808 and heavy bass synth (processor and generic editor for now)
+juce_add_plugin(CasperLogic
+  PRODUCT_NAME "Ca$per Logic"
+  COMPANY_NAME "G33KY Dragon"
+  PLUGIN_MANUFACTURER_CODE Ad0k
+  PLUGIN_CODE Cspr
+  IS_SYNTH TRUE
+  NEEDS_MIDI_INPUT TRUE
+  AU_MAIN_TYPE kAudioUnitType_MusicDevice
+  FORMATS ${FORMATS})
+
+target_sources(CasperLogic PRIVATE plugins/casper/Source/Plugin.cpp)
+target_include_directories(CasperLogic PRIVATE plugins/casper/Source)
+target_compile_definitions(CasperLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
+target_link_libraries(CasperLogic PRIVATE juce::juce_audio_utils
+  PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)

@@ -269,6 +269,12 @@ public:
         startNote (midi, velocity, !(P.legato && env.active()));
     }
 
+    void allNotesOff()
+    {
+        held.clear();
+        env.noteOff();
+    }
+
     void noteOff (int midi)
     {
         held.erase (std::remove (held.begin(), held.end(), midi), held.end());
