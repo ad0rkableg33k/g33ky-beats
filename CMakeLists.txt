@@ -24,8 +24,8 @@ juce_add_plugin(ViciousLogic
   AU_MAIN_TYPE kAudioUnitType_Effect
   FORMATS ${FORMATS})
 
-juce_add_binary_data(ViciousAssets SOURCES assets/logo_plugin.png)
-target_sources(ViciousLogic PRIVATE Source/Plugin.cpp)
+juce_add_binary_data(ViciousAssets SOURCES plugins/vicious/assets/logo_plugin.png)
+target_sources(ViciousLogic PRIVATE plugins/vicious/Source/Plugin.cpp)
 target_compile_definitions(ViciousLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(ViciousLogic PRIVATE ViciousAssets juce::juce_audio_utils juce::juce_dsp
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
@@ -40,13 +40,13 @@ juce_add_plugin(ViciousDrums
   AU_MAIN_TYPE kAudioUnitType_MusicDevice
   FORMATS ${FORMATS})
 
-juce_add_binary_data(DrumpsterAssets SOURCES assets/drumpster_plugin.png)
-target_sources(ViciousDrums PRIVATE Source/Drums.cpp)
+juce_add_binary_data(DrumpsterAssets SOURCES plugins/drumpster/assets/drumpster_plugin.png)
+target_sources(ViciousDrums PRIVATE plugins/drumpster/Source/Drums.cpp)
 target_compile_definitions(ViciousDrums PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(ViciousDrums PRIVATE DrumpsterAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
-juce_add_binary_data(GeekyAssets SOURCES assets/geeky_plugin.png)
+juce_add_binary_data(GeekyAssets SOURCES plugins/geeky/assets/geeky_plugin.png)
 juce_add_plugin(G33KYLogic
   PRODUCT_NAME "G33KY Logic"
   COMPANY_NAME "G33KY Dragon"
@@ -59,7 +59,8 @@ juce_add_plugin(G33KYLogic
   AU_MAIN_TYPE kAudioUnitType_MIDIProcessor
   FORMATS ${FORMATS})
 
-target_sources(G33KYLogic PRIVATE Source/Geeky.cpp)
+target_sources(G33KYLogic PRIVATE plugins/geeky/Source/Geeky.cpp)
+target_include_directories(G33KYLogic PRIVATE shared)
 target_compile_definitions(G33KYLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(G33KYLogic PRIVATE GeekyAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
@@ -75,13 +76,14 @@ juce_add_plugin(G33KYLogicSynth
   AU_MAIN_TYPE kAudioUnitType_MusicDevice
   FORMATS ${FORMATS})
 
-target_sources(G33KYLogicSynth PRIVATE Source/Geeky.cpp)
+target_sources(G33KYLogicSynth PRIVATE plugins/geeky/Source/Geeky.cpp)
+target_include_directories(G33KYLogicSynth PRIVATE shared)
 target_compile_definitions(G33KYLogicSynth PUBLIC GL_SYNTH=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(G33KYLogicSynth PRIVATE GeekyAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
 # Faded Logic: vocal tuning, harmony and doubler (audio effect)
-juce_add_binary_data(FadedAssets SOURCES assets/faded_logic.png)
+juce_add_binary_data(FadedAssets SOURCES plugins/faded/assets/faded_logic.png)
 juce_add_plugin(FadedLogic
   PRODUCT_NAME "Faded Logic"
   COMPANY_NAME "G33KY Dragon"
@@ -93,7 +95,8 @@ juce_add_plugin(FadedLogic
   IS_MIDI_EFFECT FALSE
   FORMATS ${FORMATS})
 
-target_sources(FadedLogic PRIVATE Source/Faded.cpp)
+target_sources(FadedLogic PRIVATE plugins/faded/Source/Faded.cpp)
+target_include_directories(FadedLogic PRIVATE shared)
 target_compile_definitions(FadedLogic PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(FadedLogic PRIVATE FadedAssets juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)

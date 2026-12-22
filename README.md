@@ -32,7 +32,7 @@ Manual quarantine removal, if you copied a plugin by hand:
     xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/"Vicious Logic.component"
 
 ## Build and release
-- Pushes that touch `CMakeLists.txt`, `Source/**`, `install.command`, the workflow, or the plugin art run `.github/workflows/mac.yml`.
+- Pushes that touch `CMakeLists.txt`, `plugins/**`, `shared/**`, `install.command`, the workflow, or the plugin art run `.github/workflows/mac.yml`.
 - The workflow builds every target as a universal binary, code-signs it ad hoc, runs `auval` on each AU, zips everything with the installer, and publishes a `build-N` release marked latest.
 - The download link on the site always points at `releases/latest/download/ViciousLogic-mac.zip`, so a new release updates the site without edits.
 - Local build: JUCE 8 with CMake. Each plugin is a `juce_add_plugin` target. Art goes through `juce_add_binary_data`.
@@ -48,7 +48,7 @@ Manual quarantine removal, if you copied a plugin by hand:
 - Vicious Logic loudness is an estimate, not a certified meter. Listen ignores audio quieter than -55 dBFS.
 
 ## Tune the taste
-`Source/Chain.h` holds the chance and range of every Vicious Logic effect per source. `Source/Geeky.cpp` holds the G33KY vibes. `Source/FadedDSP.h` holds the pitch-correction engine.
+`plugins/vicious/Source/Chain.h` holds the chance and range of every Vicious Logic effect per source. `plugins/geeky/Source/Geeky.cpp` holds the G33KY vibes. `plugins/faded/Source/FadedDSP.h` holds the pitch-correction engine.
 
 ## Licence
 Built on JUCE, which is AGPLv3 or commercial/free-tier licensed. Check juce.com before any release.
