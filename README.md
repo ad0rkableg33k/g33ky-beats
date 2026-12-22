@@ -10,7 +10,7 @@ Free audio plugins for Logic Pro and other DAWs. Mac builds come out of GitHub A
 | Drumpster Logic | Drum machine: 16 pads, step sequencer, synth kit, load your own samples | Instrument (AU + VST3) | `aumu Vdrm Ad0k` |
 | G33KY Logic | Chords, progressions, arp and melody. Vibes, chord pads with locks, step grids, drag-out MIDI | MIDI FX (AU + VST3) | `aumi Gkyl Ad0k` |
 | G33KY Logic Synth | Same engine with a built-in preview sound | Instrument (AU + VST3) | `aumu Gkys Ad0k` |
-| Faded Logic | Vocal tuning, 3rd/5th harmony, doubler. Latency about 43 ms | Audio FX (AU + VST3) | `aufx Fdlg Ad0k` |
+| Faded Logic | Vocal tuning, 3rd/5th harmony, doubler. Latency about 46 ms at 44.1 kHz | Audio FX (AU + VST3) | `aufx Fdlg Ad0k` |
 
 Company name in every plugin: **G33KY Dragon**.
 
