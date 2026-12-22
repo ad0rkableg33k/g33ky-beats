@@ -1,7 +1,10 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <BinaryData.h>
 #include "FadedDSP.h"
+#include <array>
 #include <atomic>
+#include <cmath>
+#include <limits>
 #include <map>
 
 namespace
@@ -177,6 +180,7 @@ public:
         g.setColour (fPanel); g.fillRoundedRectangle (juce::Rectangle<float> (12.f, 132.f, 536.f, 336.f), 8.f);
         g.setColour (fEdge); g.drawRoundedRectangle (juce::Rectangle<float> (12.f, 132.f, 536.f, 336.f), 8.f, 1.f);
         g.setColour (fAccent); g.fillRect (13, 133, 534, 3);
+        paintPitchGraph (g, graphArea());
     }
 
     void resized() override
@@ -196,6 +200,10 @@ private:
     void timerCallback() override
     {
         const float hz = proc.detHz.load();
+        hist[(size_t) histPos] = (hz > 60.f && hz < 1200.f) ? (float) fl::hzToMidi (hz) : std::numeric_limits<float>::quiet_NaN();
+        histPos = (histPos + 1) % histLen;
+        repaint (graphArea());
+
         if (hz > 60.f && hz < 1200.f)
         {
             const double m = fl::hzToMidi (hz); const int nn = (int) std::round (m);
@@ -243,6 +251,50 @@ private:
     std::map<juce::String, std::unique_ptr<Combo>> combos;
     std::map<juce::String, std::unique_ptr<Knob>> knobs;
     juce::Label detLabel, titleLabel, tagLabel;
+    static constexpr int histLen = 120;             // 8 s at 15 Hz
+    std::array<float, histLen> hist = [] { std::array<float, histLen> h {}; h.fill (std::numeric_limits<float>::quiet_NaN()); return h; }();  // MIDI note in, NaN when unvoiced
+    int histPos = 0;
+    static constexpr float gLo = 48.f, gHi = 84.f;  // graph range in MIDI notes
+
+    juce::Rectangle<int> graphArea() const { return { 296, 344, 244, 108 }; }
+
+    float yFor (float midi, juce::Rectangle<int> r) const
+    {
+        const float t = juce::jlimit (0.f, 1.f, (midi - gLo) / (gHi - gLo));
+        return r.getBottom() - 4.f - t * (r.getHeight() - 8.f);
+    }
+
+    void paintPitchGraph (juce::Graphics& g, juce::Rectangle<int> r)
+    {
+        g.setColour (fBg); g.fillRoundedRectangle (r.toFloat(), 6.f);
+        g.setColour (fEdge); g.drawRoundedRectangle (r.toFloat(), 6.f, 1.f);
+
+        // faint grid every octave (C notes)
+        g.setColour (fEdge.withAlpha (0.6f));
+        for (int n = 48; n <= 84; n += 12) g.drawHorizontalLine ((int) yFor ((float) n, r), (float) r.getX(), (float) r.getRight());
+
+        const int key = combos["key"]->c.getSelectedItemIndex();
+        const int sc  = combos["scale"]->c.getSelectedItemIndex();
+        juce::Path input, target;
+        bool inInput = false, inTarget = false;
+        const float dx = (float) r.getWidth() / (float) (histLen - 1);
+
+        for (int i = 0; i < histLen; ++i)
+        {
+            const float m = hist[(size_t) ((histPos + i) % histLen)];
+            const float x = r.getX() + i * dx;
+            if (std::isnan (m)) { inInput = inTarget = false; continue; }
+
+            const float y  = yFor (m, r);
+            const float yT = yFor ((float) fl::snapToScale (m, key, sc), r);
+            if (! inInput) { input.startNewSubPath (x, y); inInput = true; } else input.lineTo (x, y);
+            if (! inTarget) { target.startNewSubPath (x, yT); inTarget = true; } else target.lineTo (x, yT);
+        }
+
+        g.setColour (fText.withAlpha (0.45f)); g.strokePath (input, juce::PathStrokeType (1.5f));
+        g.setColour (fAccent);                 g.strokePath (target, juce::PathStrokeType (2.5f));
+    }
+
 };
 
 juce::AudioProcessorEditor* FadedProcessor::createEditor() { return new FadedEditor (*this); }
