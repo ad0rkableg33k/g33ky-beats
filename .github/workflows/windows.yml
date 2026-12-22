@@ -1,0 +1,40 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+    paths: [CMakeLists.txt, 'plugins/**', 'shared/**', .github/workflows/windows.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+      - name: Package standalones and VST3
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          $targets = @(
+            @{ dir = 'ViciousLogic';     name = 'Vicious Logic' },
+            @{ dir = 'ViciousDrums';     name = 'Drumpster Logic' },
+            @{ dir = 'G33KYLogic';       name = 'G33KY Logic' },
+            @{ dir = 'G33KYLogicSynth';  name = 'G33KY Logic Synth' },
+            @{ dir = 'FadedLogic';       name = 'Faded Logic' },
+            @{ dir = 'CasperLogic';      name = 'Ca$per Logic' }
+          )
+          foreach ($t in $targets) {
+            $out = "build/$($t.dir)_artefacts/Release"
+            Copy-Item -LiteralPath "$out/Standalone/$($t.name).exe" -Destination dist/
+            Copy-Item -LiteralPath "$out/VST3/$($t.name).vst3" -Destination dist/ -Recurse
+          }
+          Get-ChildItem dist | Format-Table Name
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: G33KY-Dragon-windows
+          path: dist/
