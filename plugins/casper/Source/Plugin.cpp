@@ -1,9 +1,11 @@
-// Ca$per Logic: AU / VST3 instrument. Processor and host glue. The UI is the JUCE generic editor
-// until the custom one lands.
+// Ca$per Logic: AU / VST3 instrument. Processor and host glue.
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <array>
+#include <atomic>
 #include "CasperParameters.h"
 #include "CasperDSP.h"
 #include "CasperPresets.h"
+#include "CasperEditor.h"
 
 class CasperProcessor : public juce::AudioProcessor,
                         private juce::AudioProcessorValueTreeState::Listener
@@ -55,6 +57,9 @@ public:
         const int n = buffer.getNumSamples();
         buffer.clear();
 
+        // on-screen keyboard notes join the MIDI stream
+        keyboardState.processNextMidiBuffer (midi, 0, n, true);
+
         // Sidechain: the second input bus, mixed to mono. Nullptr when nothing is connected.
         std::vector<float> sc;
         const float* scPtr = nullptr;
@@ -99,11 +104,17 @@ public:
             else if (msg.isAllNotesOff() || msg.isAllSoundOff()) engine.allNotesOff();
         }
         renderTo (n);
+
+        // feed the scope: left channel, ring buffer, read by the editor on its timer
+        int w = scopeWrite.load (std::memory_order_relaxed);
+        const float* l = buffer.getReadPointer (0);
+        for (int i = 0; i < n; ++i) { scopeRing[(size_t) w] = l[i]; w = (w + 1) % (int) scopeRing.size(); }
+        scopeWrite.store (w, std::memory_order_release);
     }
 
     juce::AudioProcessorEditor* createEditor() override
     {
-        return new juce::GenericAudioProcessorEditor (*this);
+        return new CasperEditor (*this, apvts, keyboardState, scopeRing, scopeWrite);
     }
     bool hasEditor() const override { return true; }
 
@@ -125,6 +136,9 @@ public:
     }
 
     juce::AudioProcessorValueTreeState apvts;
+    juce::MidiKeyboardState keyboardState;
+    std::array<float, 2048> scopeRing {};
+    std::atomic<int> scopeWrite { 0 };
 
 private:
     casper::Engine engine;
