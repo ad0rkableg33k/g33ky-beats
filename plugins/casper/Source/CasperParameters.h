@@ -62,7 +62,9 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout
     p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { scaleLock, 1 }, "Scale Lock", false));
     p.push_back (std::make_unique<juce::AudioParameterFloat>  (juce::ParameterID { glide, 1 }, "HAUNT", Range (0.f, 500.f, 1.f), 0.f));
     p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { legato, 1 }, "Legato", false));
-    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { preset, 1 }, "Vibe", presets, 0));
+    // Vibe changes other parameters, so it must be a meta parameter (AU validation needs this)
+    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { preset, 1 }, "Vibe", presets, 0,
+                                                               juce::AudioParameterChoiceAttributes().withMeta (true)));
 
     p.push_back (std::make_unique<juce::AudioParameterFloat> (juce::ParameterID { morph, 1 }, "Wave Morph", Range (0.f, 1.f), 0.f));
     p.push_back (std::make_unique<juce::AudioParameterFloat> (juce::ParameterID { ecto, 1 }, "Ectoplasm", Range (0.f, 1.f), 0.f));
