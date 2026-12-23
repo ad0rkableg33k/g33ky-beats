@@ -170,7 +170,6 @@ public:
           scope (ring, writeIdx)
     {
         setLookAndFeel (&laf);
-        setSize (820, 700);
         setResizable (false, false);
         using namespace casper::ids;
         using namespace casper::ui;
@@ -267,6 +266,8 @@ public:
         }
         showTab (0);
 
+        // size last: setSize runs resized(), which needs every control above to exist
+        setSize (820, 700);
         startTimerHz (30);
     }
 
@@ -391,7 +392,7 @@ private:
     static constexpr int headerH = 128;
     int bottomY = 0;
     std::array<juce::Rectangle<int>, 5> moduleRects {};
-    const juce::StringArray moduleTitles { "OSCILLATOR & PUNCH", "CROSSOVER & POLTERGEIST", "WRAITH", "AMP", "POSSESS & OUT" };
+    const juce::StringArray moduleTitles { "OSCILLATOR & PUNCH", "POLTERGEIST", "WRAITH", "AMP", "POSSESS & OUT" };
     juce::Image logo = juce::ImageCache::getFromMemory (BinaryData::casper_logo_png, BinaryData::casper_logo_pngSize);
 
     juce::ComboBox presetBox, keyBox, scaleBox, polModeBox, wobbleDivBox, wobbleShapeBox, possessBox;
@@ -435,7 +436,6 @@ private:
         auto k = std::make_unique<Knob>();
         k->slider.setSliderStyle (juce::Slider::RotaryVerticalDrag);
         k->slider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 60, 16);
-        if (suffix.isNotEmpty()) k->slider.setTextValueSuffix (" " + suffix);
         k->label.setText (text, juce::dontSendNotification);
         k->label.setFont (juce::FontOptions (10.f, juce::Font::bold));
         k->label.setColour (juce::Label::textColourId, casper::ui::textDim);
@@ -443,6 +443,14 @@ private:
         addAndMakeVisible (k->slider);
         addAndMakeVisible (k->label);
         k->att = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (apvts, paramId, k->slider);
+        // set after the attachment: the attachment installs its own text function
+        // Hz and ms read better as whole numbers; everything else gets two decimals
+        const int decimals = (suffix == "Hz" || suffix == "ms") ? 0 : 2;
+        k->slider.textFromValueFunction = [decimals, suffix] (double v)
+        {
+            return juce::String (v, decimals) + (suffix.isNotEmpty() ? " " + suffix : juce::String());
+        };
+        k->slider.updateText();   // redraw the readout with the new formatter
         knobs.push_back (std::move (k));
         return *knobs.back();
     }
