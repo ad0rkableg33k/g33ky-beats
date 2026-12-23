@@ -457,11 +457,17 @@ private:
         vel = velocity;
         if (retrigger)
         {
+            // A voice that is still sounding keeps its phase and does not re-fire the click. Resetting the
+            // phase or re-firing the click mid-note makes a waveform jump on every sequencer step.
+            const bool silent = env.level < 1e-4f;
             env.noteOn (P);
             punchEnv = 1.f;
-            clickEnv = 1.f;
-            osc[0] = osc[1] = osc[2] = 0.0;
-            ectoPhase = 0;
+            if (silent)
+            {
+                clickEnv = 1.f;
+                osc[0] = osc[1] = osc[2] = 0.0;
+                ectoPhase = 0;
+            }
         }
     }
 
