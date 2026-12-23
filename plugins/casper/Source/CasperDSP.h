@@ -156,6 +156,16 @@ struct LR8
     void reset() { for (auto& b : st) b.reset(); }
 };
 
+// Two LR8 in series. A single LR8 lets wide side energy from 120-200 Hz leak under 120 Hz at about -48 dB;
+// the cascade pushes that leak to about -96 dB, so the sub stays mono even with WIDE GHOST up.
+struct HP16
+{
+    LR8 a, b;
+    void setHigh (double fc, double sr) { a.setHigh (fc, sr); b.setHigh (fc, sr); }
+    float process (float x) { return b.process (a.process (x)); }
+    void reset() { a.reset(); b.reset(); }
+};
+
 // TPT state-variable low-pass with resonance (Zavalishin).
 struct SvfLP
 {
@@ -293,7 +303,8 @@ public:
         const double dGhost    = P.wideGhost * (15.0 / 1200.0);   // octave fraction for the detune
         const float  ectoIdx   = P.ecto * 6.f;
         const double relPossess = std::exp (-1.0 / (std::max (1.f, P.possessReleaseMs) * 0.001 * sr));
-        const float  outG      = std::pow (10.f, P.outGainDb / 20.f);
+        // 0.89 = -1 dB of headroom: the soft clip tops out at 1.0, so presets never ride the final clamp
+        const float  outG      = 0.89f * std::pow (10.f, P.outGainDb / 20.f);
         const float  g         = 1.f + 6.f * P.drive;
 
         for (int i = 0; i < n; ++i)
@@ -397,13 +408,22 @@ public:
             const float cM = 0.5f * (cL + cR);
             const float cS = outSide.process (0.5f * (cL - cR));
             // the side cleanup can overshoot on fast transients; the final clamp guarantees 0 dBFS
-            outL[i] = std::clamp ((cM + cS) * outG, -1.f, 1.f);
-            outR[i] = std::clamp ((cM - cS) * outG, -1.f, 1.f);
+            // Ceiling limiter on the MID only. The side is never gained, because gaining the side smears
+            // its 120 Hz+ energy below 120 Hz and breaks the mono sub. The mid backs off until mid + side fits.
+            const float mm = cM * outG, ss = cS * outG;
+            const float room = std::max (0.f, kCeiling - std::abs (ss));
+            const float want = std::abs (mm) > room ? room / std::max (std::abs (mm), 1e-9f) : 1.f;
+            limGain = want < limGain ? want : limGain + 0.002f * (want - limGain);   // instant attack, slow release
+            outL[i] = std::clamp (limGain * mm + ss, -1.f, 1.f);
+            outR[i] = std::clamp (limGain * mm - ss, -1.f, 1.f);
         }
     }
 
+    static constexpr float kCeiling = 0.95f;   // about -0.45 dBFS, so the limiter does the work before the clamp
+
 private:
     double sr = 44100.0;
+    float  limGain = 1.f;
     Params P;
     AHDSR  env;
     Rng    rng;
@@ -415,7 +435,8 @@ private:
     float  vel = 1.f;
     float  punchEnv = 0, clickEnv = 0, clickHp = 0, clickPrev = 0;
 
-    LR8    lowMono, hiMid, hiSide, postMid, postSide, sideFinal, outSide;
+    LR8    lowMono, hiMid, postMid;
+    HP16   hiSide, postSide, sideFinal, outSide;
     SvfLP  svfL, svfR;
 
     double lfoPhase = 0;

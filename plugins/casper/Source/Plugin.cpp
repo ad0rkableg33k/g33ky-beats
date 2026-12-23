@@ -76,16 +76,20 @@ public:
             }
         }
 
-        // Read the tree once per block. Tempo and transport come from the host.
-        double bpm = 120.0, hostPpq = 0.0;
+        // Tempo: the host's while it plays, otherwise the BPM box. Standalone has no host, so it always uses the box.
+        // WRAITH, POSSESS and the sequencer all follow this clock.
+        double bpm = apvts.getRawParameterValue (casper::ids::fallbackBpm)->load();
+        double hostPpq = 0.0;
         bool hostPlaying = false;
         if (auto* ph = getPlayHead())
             if (auto pos = ph->getPosition())
-            {
-                if (auto b = pos->getBpm()) bpm = *b;
-                hostPlaying = pos->getIsPlaying();
-                if (auto q = pos->getPpqPosition()) hostPpq = *q;
-            }
+                if (pos->getIsPlaying())
+                    if (auto q = pos->getPpqPosition())
+                    {
+                        hostPlaying = true;
+                        hostPpq = *q;
+                        if (auto b = pos->getBpm(); b && *b > 0.0) bpm = *b;
+                    }
         casper::Params p = casper::readParams (apvts, bpm);
         engine.setParams (p);
 

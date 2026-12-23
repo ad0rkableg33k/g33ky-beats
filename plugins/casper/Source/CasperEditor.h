@@ -181,6 +181,7 @@ public:
         addToggle (scaleLockBtn, "Scale Lock", scaleLock);
         addToggle (legatoBtn, "Legato", legato);
         haunt = &addKnob (glide, "HAUNT", "ms");
+        bpmKnob = &addKnob (fallbackBpm, "BPM", "bpm");   // editable: double-click the box and type
 
         summon.setButtonText ("SUMMON");
         summon.onClick = [this] { summonRandomise(); };
@@ -317,8 +318,10 @@ public:
         legatoBtn.setBounds (306, 52, 100, 22);
         summon.setBounds (176, 86, 110, 30);
         dragMidi.setBounds (296, 86, 110, 30);
-        haunt->label.setBounds (640, 6, 80, 14);
-        haunt->slider.setBounds (640, 20, 80, 100);
+        haunt->label.setBounds (620, 6, 80, 14);
+        haunt->slider.setBounds (620, 20, 80, 100);
+        bpmKnob->label.setBounds (720, 6, 80, 14);
+        bpmKnob->slider.setBounds (720, 20, 80, 100);
 
         // module panels, five columns
         const int top = headerH + 10;
@@ -414,6 +417,7 @@ private:
     std::vector<std::unique_ptr<Knob>> knobs;
     std::array<std::vector<Knob*>, 5> mod;
     Knob* haunt = nullptr;
+    Knob* bpmKnob = nullptr;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment>> comboAtt;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>> buttonAtt;
 
@@ -445,7 +449,7 @@ private:
         k->att = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (apvts, paramId, k->slider);
         // set after the attachment: the attachment installs its own text function
         // Hz and ms read better as whole numbers; everything else gets two decimals
-        const int decimals = (suffix == "Hz" || suffix == "ms") ? 0 : 2;
+        const int decimals = (suffix == "Hz" || suffix == "ms" || suffix == "bpm") ? 0 : 2;
         k->slider.textFromValueFunction = [decimals, suffix] (double v)
         {
             return juce::String (v, decimals) + (suffix.isNotEmpty() ? " " + suffix : juce::String());
