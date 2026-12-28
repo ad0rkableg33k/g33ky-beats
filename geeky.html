@@ -57,7 +57,17 @@
     </ul>
   </section>
 
-  <section>
+    <section>
+    <h2>Works with</h2>
+    <p>G33KY Logic is MIDI FX for G33KY Logic and an instrument with a built-in sound for G33KY Logic Synth.</p>
+    <ul class="cards">
+      <li><b>Mac</b><span>Audio Unit and VST3 (Logic, GarageBand, Ableton Live, Reaper, Studio One, Bitwig).</span></li>
+      <li><b>Windows</b><span>G33KY Logic Synth only: its VST3 and standalone. The MIDI FX version isn't built for Windows yet.</span></li>
+    </ul>
+    <p class="small">Other DAWs load these too if they support the format. The Mac builds are checked with auval. Windows VST3 is new, so tell us if a host won't see it.</p>
+  </section>
+
+<section>
     <h2>Install on Mac</h2>
     <ol class="steps">
       <li>Quit Logic Pro.</li>
@@ -78,9 +88,10 @@
       <li>Download the standalone zip above and unzip it. Right-click the zip, choose Extract All.</li>
       <li>Open the folder and double-click <code>G33KY Logic Synth.exe</code>. It runs without installing anything.</li>
       <li>Windows will warn that the app is from an unknown publisher. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>For a DAW, copy <code>G33KY Logic Synth.vst3</code> to <code>C:\Program Files\Common Files\VST3\</code>, then rescan plugins in your DAW.</li>
       <li>Set up audio: open the app's audio settings and choose your audio device. You'll need nothing extra, it makes its own sound.</li>
     </ol>
-    <p class="small">The Windows zip is the standalone app only. Plugin versions for Windows aren't built yet. The app isn't code-signed, so only run it if you trust where you got it.</p>
+    <p class="small">The Windows zip has the standalone app and the VST3 plugin. The app isn't code-signed, so only run it if you trust where you got it.</p>
   </section>
 
   <section>

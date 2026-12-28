@@ -38,7 +38,7 @@ jobs:
         with:
           name: G33KY-Dragon-windows
           path: dist/
-      - name: Zip standalones per plugin
+      - name: Zip standalones and VST3 per plugin
         shell: pwsh
         run: |
           $names = @{
@@ -52,7 +52,8 @@ jobs:
           New-Item -ItemType Directory -Path zips | Out-Null
           foreach ($id in $names.Keys) {
             $exe = "dist/$($names[$id]).exe"
-            Compress-Archive -LiteralPath $exe -DestinationPath "zips/$id-win-standalone.zip" -Force
+            $vst = "dist/$($names[$id]).vst3"
+            Compress-Archive -LiteralPath @($exe, $vst) -DestinationPath "zips/$id-win-standalone.zip" -Force
           }
           Get-ChildItem zips | Format-Table Name, Length
       - name: Publish to windows-latest release
