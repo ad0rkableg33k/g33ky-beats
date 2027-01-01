@@ -22,6 +22,7 @@
   <img class="logo fx-logo" src="assets/logo.webp" width="720" height="298" alt="Vicious Logic">
   <p class="tag"><span>Press a button. Summon an FX chain.</span><span>Blame the ghost.</span></p>
   <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
+  <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/download/windows-latest/ViciousLogic-win-standalone.zip">Download standalone for Windows</a>
   <p class="small">Audio Unit + VST3 &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free</p>
   <p class="warn"><b>Early beta.</b> Not yet tested inside Logic Pro by a human. Save your project first and keep the volume low.</p>
 </header>
@@ -50,7 +51,17 @@
     </ul>
   </section>
 
-  <section>
+    <section>
+    <h2>Works with</h2>
+    <p>Vicious Logic is an audio effect on an audio track.</p>
+    <ul class="cards">
+      <li><b>Mac</b><span>Audio Unit and VST3 (Logic, GarageBand, Ableton Live, Reaper, Studio One, Bitwig).</span></li>
+      <li><b>Windows</b><span>VST3 (Ableton Live, Reaper, Bitwig, Cubase, Studio One, FL Studio) and the standalone.</span></li>
+    </ul>
+    <p class="small">Other DAWs load these too if they support the format. The Mac builds are checked with auval. Windows VST3 is new, so tell us if a host won't see it.</p>
+  </section>
+
+<section>
     <h2>Install on Mac</h2>
     <ol class="steps">
       <li>Quit Logic Pro.</li>
@@ -61,6 +72,19 @@
       <li>Open Logic. On a track, choose <b>Audio FX &rarr; Audio Units &rarr; G33KY Dragon &rarr; Vicious Logic</b>.</li>
     </ol>
     <p class="small">The installer copies the plugin into your user Library and removes the macOS download quarantine flag. The plugin isn't notarized by Apple, so only continue if you trust where you got it.</p>
+  </section>
+
+  <section>
+    <h2>Install on Windows</h2>
+    <p>Vicious Logic is an effect, so the standalone needs audio coming in. Plug in a mic or line-in and pick it as the input.</p>
+    <ol class="steps">
+      <li>Download the standalone zip above and unzip it. Right-click the zip, choose Extract All.</li>
+      <li>Open the folder and double-click <code>Vicious Logic.exe</code>. It runs without installing anything.</li>
+      <li>Windows will warn that the app is from an unknown publisher. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>For a DAW, copy <code>Vicious Logic.vst3</code> to <code>C:\Program Files\Common Files\VST3\</code>, then rescan plugins in your DAW.</li>
+      <li>Set up audio: open the app's audio settings and choose your audio device. You'll need an audio input (a mic or line-in) for the app to process.</li>
+    </ol>
+    <p class="small">The Windows zip has the standalone app and the VST3 plugin. The app isn't code-signed, so only run it if you trust where you got it.</p>
   </section>
 
   <section>

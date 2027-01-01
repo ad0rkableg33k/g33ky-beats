@@ -5,7 +5,7 @@ on:
     paths: [CMakeLists.txt, 'plugins/**', 'shared/**', .github/workflows/windows.yml]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: windows-2022
@@ -38,3 +38,31 @@ jobs:
         with:
           name: G33KY-Dragon-windows
           path: dist/
+      - name: Zip standalones and VST3 per plugin
+        shell: pwsh
+        run: |
+          $names = @{
+            'ViciousLogic'    = 'Vicious Logic';
+            'DrumpsterLogic'  = 'Drumpster Logic';
+            'G33KYLogic'      = 'G33KY Logic';
+            'G33KYLogicSynth' = 'G33KY Logic Synth';
+            'FadedLogic'      = 'Faded Logic';
+            'CasperLogic'     = 'Ca$per Logic'
+          }
+          New-Item -ItemType Directory -Path zips | Out-Null
+          foreach ($id in $names.Keys) {
+            $exe = "dist/$($names[$id]).exe"
+            $vst = "dist/$($names[$id]).vst3"
+            Compress-Archive -LiteralPath @($exe, $vst) -DestinationPath "zips/$id-win-standalone.zip" -Force
+          }
+          Get-ChildItem zips | Format-Table Name, Length
+      - name: Publish to windows-latest release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view windows-latest --repo "$env:GITHUB_REPOSITORY" *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create windows-latest --repo "$env:GITHUB_REPOSITORY" --title "Windows standalones (latest)" --notes "Standalone apps for Windows, rebuilt on every push to main." --target $env:GITHUB_SHA
+          }
+          gh release upload windows-latest --repo "$env:GITHUB_REPOSITORY" --clobber (Get-ChildItem zips/*.zip | ForEach-Object { $_.FullName })

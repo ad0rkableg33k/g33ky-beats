@@ -28,6 +28,7 @@ h2{text-shadow:0 0 14px rgba(125,249,255,.45)}
   <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/casper_stage_poster.png"><img class="logo" src="assets/casper_stage.webp" width="800" height="450" alt="Ca$per Logic"></picture>
   <p class="tag"><span>Sub stays mono.</span><span>Top gets haunted.</span><span>Sixteen steps.</span></p>
   <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
+  <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/download/windows-latest/CasperLogic-win-standalone.zip">Download standalone for Windows</a>
   <p class="small">Audio Unit instrument + VST3 &middot; Standalone app &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free &middot; Same zip as the other plugins</p>
   <p class="warn"><b>Early beta.</b> Not yet tested by a human in Logic Pro. Save your project first and keep the volume low.</p>
 </header>
@@ -53,7 +54,17 @@ h2{text-shadow:0 0 14px rgba(125,249,255,.45)}
     </ul>
   </section>
 
-  <section>
+    <section>
+    <h2>Works with</h2>
+    <p>Ca$per Logic is a bass synth on a software instrument track.</p>
+    <ul class="cards">
+      <li><b>Mac</b><span>Audio Unit and VST3 (Logic, GarageBand, Ableton Live, Reaper, Studio One, Bitwig).</span></li>
+      <li><b>Windows</b><span>VST3 (Ableton Live, Reaper, Bitwig, Cubase, Studio One, FL Studio) and the standalone.</span></li>
+    </ul>
+    <p class="small">Other DAWs load these too if they support the format. The Mac builds are checked with auval. Windows VST3 is new, so tell us if a host won't see it.</p>
+  </section>
+
+<section>
     <h2>Install on Mac</h2>
     <ol class="steps">
       <li>Quit Logic Pro.</li>
@@ -64,6 +75,19 @@ h2{text-shadow:0 0 14px rgba(125,249,255,.45)}
       <li>In Logic, make a Software Instrument track and pick <b>Ca$per Logic</b> from AU Instruments &rarr; G33KY Dragon. Or open the standalone app from your Applications folder.</li>
     </ol>
     <p class="small">The installer copies the plugins into your user Library, copies any standalone app into your Applications folder, and removes the macOS download quarantine flag. They aren't notarized by Apple, so only continue if you trust where you got them.</p>
+  </section>
+
+  <section>
+    <h2>Install on Windows</h2>
+    <p>Ca$per Logic is a bass synth. Play it from a MIDI keyboard or the on-screen keys.</p>
+    <ol class="steps">
+      <li>Download the standalone zip above and unzip it. Right-click the zip, choose Extract All.</li>
+      <li>Open the folder and double-click <code>Ca$per Logic.exe</code>. It runs without installing anything.</li>
+      <li>Windows will warn that the app is from an unknown publisher. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>For a DAW, copy <code>Ca$per Logic.vst3</code> to <code>C:\Program Files\Common Files\VST3\</code>, then rescan plugins in your DAW.</li>
+      <li>Set up audio: open the app's audio settings and choose your audio device. You'll need a MIDI keyboard or your computer keyboard to play it.</li>
+    </ol>
+    <p class="small">The Windows zip has the standalone app and the VST3 plugin. The app isn't code-signed, so only run it if you trust where you got it.</p>
   </section>
 
   <section>
