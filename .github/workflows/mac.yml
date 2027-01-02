@@ -58,4 +58,8 @@ jobs:
       - name: Publish download
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${{ github.run_number }}" ViciousLogic-mac.zip --title "Vicious Logic build ${{ github.run_number }}" --latest --target "$GITHUB_SHA"
+        run: |
+          # fixed tag, so the site link never depends on which release GitHub marks "latest"
+          gh release view mac-latest --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || \
+            gh release create mac-latest --repo "$GITHUB_REPOSITORY" --title "Mac plugins (latest)" --notes "Mac builds, rebuilt on every push to main." --target "$GITHUB_SHA"
+          gh release upload mac-latest ViciousLogic-mac.zip --repo "$GITHUB_REPOSITORY" --clobber
